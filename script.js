@@ -139,7 +139,7 @@ function petal() {
   if (calm || document.hidden) return;
   const p = make('i', '', 'petal');
   p.style.left = Math.random() * 100 + 'vw';
-  p.style.background = ['#e8909c', '#c9a14e', '#f3b6bd', '#e3a51a'][Math.floor(Math.random() * 4)];
+  p.style.background = ['#e58ba3', '#c96d89', '#f4c2d1', '#d97c99'][Math.floor(Math.random() * 4)];
   p.setAttribute('aria-hidden', 'true');
   document.body.append(p);
   setTimeout(() => p.remove(), 9000);
@@ -193,20 +193,20 @@ $('#download').onclick = async () => {
   const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1350 });
   const x = c.getContext('2d');
   const paper = x.createLinearGradient(0, 0, 1080, 1350);
-  paper.addColorStop(0, '#fff3d3'); paper.addColorStop(.55, '#ead4a6'); paper.addColorStop(1, '#d8bd83');
+  paper.addColorStop(0, '#fffafd'); paper.addColorStop(.55, '#f8e6ed'); paper.addColorStop(1, '#efceda');
   x.fillStyle = paper; x.fillRect(0, 0, 1080, 1350);
-  x.strokeStyle = '#805832'; x.lineWidth = 3; x.strokeRect(38, 38, 1004, 1274);
-  x.strokeStyle = '#b58a4d'; x.lineWidth = 2; x.strokeRect(54, 54, 972, 1242);
-  x.strokeStyle = '#c8a05b'; x.lineWidth = 1; x.strokeRect(72, 72, 936, 1206);
-  x.textAlign = 'center'; x.fillStyle = '#664526';
+  x.strokeStyle = '#ad5774'; x.lineWidth = 3; x.strokeRect(38, 38, 1004, 1274);
+  x.strokeStyle = '#d891a8'; x.lineWidth = 2; x.strokeRect(54, 54, 972, 1242);
+  x.strokeStyle = '#edc2d0'; x.lineWidth = 1; x.strokeRect(72, 72, 936, 1206);
+  x.textAlign = 'center'; x.fillStyle = '#71324d';
   [['॥ श्री गणेशाय नमः ॥', 275, '42px serif'], ['A ROYAL WEDDING INVITATION', 390, '32px "Cormorant Garamond"'],
    ['Darshana', 560, '150px "Great Vibes"'], ['&', 660, '80px "Great Vibes"'], ['Akshay', 790, '150px "Great Vibes"'],
    ['Request the honour of your presence', 885, '38px "Cormorant Garamond"'], ['at their wedding', 935, '38px "Cormorant Garamond"'],
    ['24 February 2027', 1035, '58px "Cormorant Garamond"'], ['Aashriwad Celebration Hall', 1115, '42px "Cormorant Garamond"'], ['Wardha, Maharashtra', 1170, '38px "Cormorant Garamond"']]
     .forEach(([text, y, font]) => { x.font = font; x.fillText(text, 540, y); });
-  x.beginPath(); x.arc(540, 1240, 40, 0, Math.PI * 2); x.fillStyle = '#6b2036'; x.fill();
-  x.strokeStyle = '#e6ca82'; x.lineWidth = 3; x.stroke();
-  x.fillStyle = '#f3dfa7'; x.font = '32px serif'; x.fillText('ॐ', 540, 1251);
+  x.beginPath(); x.arc(540, 1240, 40, 0, Math.PI * 2); x.fillStyle = '#a33f63'; x.fill();
+  x.strokeStyle = '#f4cad7'; x.lineWidth = 3; x.stroke();
+  x.fillStyle = '#fff0f5'; x.font = '32px serif'; x.fillText('ॐ', 540, 1251);
   save(c.toDataURL('image/png'), 'darshana-akshay-invitation.png');
 };
 
