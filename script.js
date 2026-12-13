@@ -5,9 +5,10 @@ const CONFIG = {
   date: '2027-02-24',
   time: '',       // wedding time 'HH:MM' once fixed; empty counts to midnight IST
   events: [       // fill date and time when confirmed
-    { name: 'Haldi', date: '', time: '', color: '#e3a51a', text: 'Turmeric, laughter and marigolds.' },
-    { name: 'Mehendi', date: '', time: '', color: '#4f7a3a', text: 'Henna, music and stories.' },
-    { name: 'Wedding', date: '24 February 2027', time: '', color: '#9b1c31', text: 'The sacred vows.' }
+    { name: 'Haldi', date: '', time: '', color: '#d99b18', background: '#fff2cd', text: 'Turmeric, laughter and marigolds.' },
+    { name: 'Mehendi', date: '', time: '', color: '#4f7a3a', background: '#e7f0dc', text: 'Henna, music and stories.' },
+    { name: 'Wedding', date: '24 February 2027', time: '', color: '#9b1c31', background: '#f5e1e4', text: 'The sacred vows.' },
+    { name: 'Reception', date: '', time: '', color: '#6650a4', background: '#ece8f7', text: 'An evening of celebration with family and friends.' }
   ],
   story: [        // sample text: replace with your own memories
     ['The first meeting', 'Tell guests how your paths crossed.'],
@@ -29,6 +30,7 @@ CONFIG.events.forEach(e => {
   card.setAttribute('role', 'group');
   card.setAttribute('aria-roledescription', 'slide');
   card.style.setProperty('--c', e.color);
+  card.style.setProperty('--event-bg', e.background);
   card.append(make('h3', e.name), make('p', e.text), make('p', e.date || 'Date to be announced'), make('p', e.time || 'Time to be announced'));
   $('#eventList').append(card);
 });
