@@ -25,7 +25,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Render events, story and gallery
 CONFIG.events.forEach(e => {
-  const card = make('article', '', 'card event');
+  const card = make('article', '', 'card event carousel-slide');
+  card.setAttribute('role', 'group');
+  card.setAttribute('aria-roledescription', 'slide');
   card.style.setProperty('--c', e.color);
   card.append(make('h3', e.name), make('p', e.text), make('p', e.date || 'Date to be announced'), make('p', e.time || 'Time to be announced'));
   $('#eventList').append(card);
@@ -42,8 +44,52 @@ CONFIG.photos.forEach((src, i) => {
   art.style.setProperty('--r', ['3/4', '1', '4/3'][i % 3]);
   button.append(art);
   button.onclick = () => { $('#lightbox div').replaceChildren(art.cloneNode(true)); $('#lightbox').showModal(); };
-  $('#photos').append(button);
+  const slide = make('div', '', 'carousel-slide');
+  slide.setAttribute('role', 'group');
+  slide.setAttribute('aria-roledescription', 'slide');
+  slide.append(button);
+  $('#photos').append(slide);
 });
+
+function initCarousel(selector) {
+  const root = $(selector), track = root.querySelector('.carousel-track'), dots = root.querySelector('.carousel-dots');
+  const slides = [...track.children], indicators = [];
+  let active = 0, interval;
+  const pause = () => { clearInterval(interval); interval = undefined; };
+  const show = index => {
+    active = (index + slides.length) % slides.length;
+    track.style.setProperty('--slide-index', active);
+    slides.forEach((slide, i) => {
+      slide.inert = i !== active;
+      slide.setAttribute('aria-hidden', i !== active);
+      slide.setAttribute('aria-label', `${root.dataset.slideLabel} ${i + 1} of ${slides.length}`);
+    });
+    indicators.forEach((dot, i) => dot.setAttribute('aria-pressed', i === active));
+  };
+  const play = () => {
+    if (calm || document.hidden || slides.length < 2 || interval) return;
+    interval = setInterval(() => show(active + 1), 4800);
+  };
+  slides.forEach((_, i) => {
+    const dot = make('button', '', 'carousel-dot');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Show ${root.dataset.slideLabel.toLowerCase()} ${i + 1}`);
+    dot.onclick = () => show(i);
+    dots.append(dot);
+    indicators.push(dot);
+  });
+  root.querySelector('[data-carousel-prev]').onclick = () => show(active - 1);
+  root.querySelector('[data-carousel-next]').onclick = () => show(active + 1);
+  root.addEventListener('mouseenter', pause);
+  root.addEventListener('mouseleave', play);
+  root.addEventListener('focusin', pause);
+  root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) play(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
+  show(0);
+  play();
+}
+initCarousel('#eventCarousel');
+initCarousel('#galleryCarousel');
 
 // Countdown (India time)
 const target = new Date(`${CONFIG.date}T${CONFIG.time || '00:00'}:00+05:30`);

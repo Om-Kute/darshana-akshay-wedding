@@ -74,9 +74,29 @@
   <h2>Counting the Days</h2>
   <div id="timer" aria-label="Time until the wedding day"></div>
 </section>
-<section id="events" class="reveal"><h2>Wedding Events</h2><div id="eventList" class="grid"></div></section>
+<section id="events" class="reveal">
+  <h2>Wedding Events</h2>
+  <div id="eventCarousel" class="carousel" role="region" aria-label="Wedding events" data-slide-label="Event">
+    <div class="carousel-row">
+      <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Previous event">‹</button>
+      <div class="carousel-window"><div id="eventList" class="carousel-track"></div></div>
+      <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next event">›</button>
+    </div>
+    <div class="carousel-dots" aria-label="Choose an event"></div>
+  </div>
+</section>
 <section id="story" class="blush reveal"><h2>Our Story</h2><ol id="storyList"></ol></section>
-<section id="gallery" class="reveal"><h2>Gallery</h2><div id="photos"></div></section>
+<section id="gallery" class="reveal">
+  <h2>Gallery</h2>
+  <div id="galleryCarousel" class="carousel gallery-carousel" role="region" aria-label="Wedding photo gallery" data-slide-label="Photo">
+    <div class="carousel-row">
+      <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Previous photo">‹</button>
+      <div class="carousel-window"><div id="photos" class="carousel-track"></div></div>
+      <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next photo">›</button>
+    </div>
+    <div class="carousel-dots" aria-label="Choose a photo"></div>
+  </div>
+</section>
 <section id="venue" class="blush reveal">
   <h2>The Venue</h2>
   <div class="mandap" aria-hidden="true">
