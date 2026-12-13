@@ -1,0 +1,43 @@
+/* Premium layer: load AFTER style.css */
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&display=swap');
+[lang="sa"],[lang="mr"]{font-family:'Tiro Devanagari Marathi',serif}
+
+/* Gold foil names */
+h1 span,h1 i,.closing .sign{padding:0 .12em;background:linear-gradient(110deg,#a97c2f 15%,#f6e3a8 35%,#fff8df 45%,#c9a14e 60%,#f6e3a8 80%,#a97c2f);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span,h1 i{animation:rise 1.5s both,foil 7s linear infinite}
+h1 span:last-child{animation-delay:.5s,0s}
+
+/* Marigold toran (hero) */
+#home{padding-top:120px}
+.toran{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 6px;border-top:5px solid #c9a14e;pointer-events:none}
+.toran i{position:relative;width:18px;height:var(--h);background:radial-gradient(circle,#ffd86b 15%,#f29a10 50%,#b85c00 66%,transparent 72%) top/18px 18px repeat-y;transform-origin:top;animation:sway 3.5s ease-in-out infinite alternate}
+.toran i:nth-child(even){animation-delay:-1.7s}
+.toran i::after{content:"";position:absolute;bottom:-24px;left:3px;width:12px;height:26px;border-radius:0 100%;background:linear-gradient(135deg,#6d9a3c,#2f5720);transform:rotate(45deg)}
+
+/* Paithani-style border between sections */
+main>section::before{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:12px;background:repeating-linear-gradient(45deg,#c9a14e 0 6px,#7a1f3a 6px 12px,#2f6b57 12px 18px,#7a1f3a 18px 24px);border-block:2px solid #ecd9a8}
+
+/* Headings with ornament */
+section h2::after{content:"❖";display:block;width:min(240px,70%);margin:6px auto 0;font:16px/2 serif;color:#c9a14e;background:linear-gradient(90deg,transparent,#c9a14e 35%,transparent 40% 60%,#c9a14e 65%,transparent) center/100% 1px no-repeat}
+
+/* Glass navigation */
+nav{border-bottom:1px solid #c9a14e88;box-shadow:0 8px 24px #0003}
+nav a{letter-spacing:.06em;border-bottom:1px solid transparent;transition:border-color .3s}
+nav a:hover{border-color:#ecd9a8}
+
+/* Royal event cards */
+.card.event{color:var(--ivory);background:radial-gradient(circle at 50% 0,var(--c),#3f0f20 70%);border:1px solid var(--gold);border-radius:50% 50% 10px 10px/90px 90px 10px 10px;padding:56px 24px 34px;box-shadow:inset 0 0 0 6px #3f0f20,inset 0 0 0 7px #c9a14eaa}
+.card.event h3{font:46px 'Great Vibes',cursive;color:var(--champagne)}
+
+/* Story, countdown, map */
+#storyList li{background:#fffaf0cc;border:1px solid #c9a14e66;border-radius:0 24px 0 24px;margin:0 0 18px 22px;padding:14px 22px}
+#storyList li::before{left:-35px;top:14px}
+#timer div{border:1px solid #c9a14e;box-shadow:inset 0 0 0 4px #3f0f20,inset 0 0 0 5px #c9a14e77,0 10px 30px #0005}
+iframe{padding:6px;background:linear-gradient(120deg,#a97f2f,#f0dca6,#a97f2f);border:0;border-radius:12px}
+
+/* Closing */
+.closing{padding-bottom:120px}
+.closing .sign{font-size:clamp(48px,11vw,86px);margin:10px 0}
+
+@keyframes foil{to{background-position:-250% center}}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
